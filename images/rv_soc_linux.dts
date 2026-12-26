@@ -1,0 +1,89 @@
+/dts-v1/;
+
+/ {
+    #address-cells = <1>;
+    #size-cells = <1>;
+    model = "Self-developed RV32IMA Linux SoC";
+    compatible = "rv32ima,soc";
+
+    chosen {
+        bootargs = "console=ttyS0 earlycon=sbi";
+        stdout-path = "serial0:115200n8";
+        linux,initrd-start = <0x81900000>;
+        linux,initrd-end = <0x81a1b4c0>;
+    };
+
+    aliases {
+        serial0 = &serial0;
+    };
+
+    cpus {
+        #address-cells = <1>;
+        #size-cells = <0>;
+        timebase-frequency = <38095238>;
+
+        cpu0: cpu@0 {
+            device_type = "cpu";
+            reg = <0>;
+            status = "okay";
+            compatible = "riscv";
+            riscv,isa = "rv32ima";
+            mmu-type = "riscv,sv32";
+
+            cpu0_intc: interrupt-controller {
+                #interrupt-cells = <1>;
+                interrupt-controller;
+                compatible = "riscv,cpu-intc";
+            };
+        };
+    };
+
+    memory@80000000 {
+        device_type = "memory";
+        reg = <0x80000000 0x02000000>;
+    };
+
+    soc {
+        #address-cells = <1>;
+        #size-cells = <1>;
+        compatible = "simple-bus";
+        ranges;
+
+        clint@2000000 {
+            compatible = "riscv,clint0";
+            reg = <0x02000000 0x00010000>;
+            interrupts-extended = <&cpu0_intc 3 &cpu0_intc 7>;
+        };
+
+        plic: interrupt-controller@c000000 {
+            compatible = "riscv,plic0";
+            #interrupt-cells = <1>;
+            interrupt-controller;
+            reg = <0x0C000000 0x04000000>;
+            riscv,ndev = <31>;
+            interrupts-extended = <&cpu0_intc 11 &cpu0_intc 9>;
+        };
+
+        serial0: serial@10000000 {
+            /* "ns16550" (PORT_16550, fifo_size=1, tx_loadsz=1), NOT
+             * "ns16550a": 8250_of sets UPF_FIXED_TYPE, so the compatible
+             * string alone decides the driver's tx_loadsz.  With
+             * "ns16550a" the driver burst-writes 16 bytes to THR per THRE
+             * interrupt, but this UART has only a 1-byte TX holding
+             * register, so all bytes but the first are lost on hardware. */
+            compatible = "ns16550";
+            reg = <0x10000000 0x100>;
+            clock-frequency = <1843200>;
+            current-speed = <115200>;
+            reg-shift = <0>;
+            reg-io-width = <1>;
+            interrupt-parent = <&plic>;
+            interrupts = <10>;
+        };
+
+        test@100000 {
+            compatible = "sifive,test1", "sifive,test0", "syscon";
+            reg = <0x00100000 0x1000>;
+        };
+    };
+};

@@ -1,0 +1,30 @@
+
+~ # uname -a
+Linux (none) 6.1.44 #7 Thu Dec 24 23:41:09 CST 2026 riscv32 GNU/Linux
+~ # demo
+=== rv_soc demo suite ===
+
+--- rvbench ---
+rvbench: full mode
+  sieve(200000): primes=17984 sum=1709600813
+  matmul(64x64): checksum=fd612000
+  crc32(262144 B): crc=91fb30cb (repeat=91fb30cb OK)
+  divmod(80000): checksum=e0af32d7
+rvbench: sieve=0.401s matmul=0.188s crc=0.814s divmod=0.140s total=1.544s
+rvbench: approx 2.07 M simple-ops/s (workload-weighted)
+
+--- mmu_stress ---
+mmu_stress: full mode (4 MB = 1024 pages, 64 mprotect loops, 4 forks)
+  fault-in 1024 pages: 0.441s
+  mprotect x64: 0.945s
+  fork x4 COW: 4.342s
+mmu_stress: PASS (total 5.798s, errors=0)
+
+--- irq_lat ---
+irq_lat: full mode (500 samples, period 10 ms)
+irq_lat: min=1261.8 us avg=1978.4 us p50=1633.7 us p99=2437.8 us max=3078.2 us missed=0
+irq_lat: PASS
+
+=== demo suite done ===
+~ # poweroff -f
+reboot: Power down

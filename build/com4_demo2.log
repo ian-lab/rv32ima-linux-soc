@@ -1,0 +1,27 @@
+
+~ # demo
+=== rv_soc demo suite ===
+
+--- rvbench ---
+rvbench: full mode
+  sieve(200000): primes=17984 sum=1709600813
+  matmul(64x64): checksum=fd612000
+  crc32(262144 B): crc=91fb30cb (repeat=91fb30cb OK)
+  divmod(80000): checksum=e0af32d7
+rvbench: sieve=1.007s matmul=0.506s crc=1.343s divmod=0.279s total=3.136s
+rvbench: approx 1.02 M simple-ops/s (workload-weighted)
+
+--- mmu_stress ---
+mmu_stress: full mode (4 MB = 1024 pages, 64 mprotect loops, 4 forks)
+  fault-in 1024 pages: 2.008s
+  mprotect x64: 2.035s
+  fork x4 COW: 12.137s
+mmu_stress: PASS (total 16.345s, errors=0)
+
+--- irq_lat ---
+irq_lat: full mode (500 samples, period 10 ms)
+irq_lat: min=1313.3 us avg=3021.3 us p50=2439.7 us p99=3720.9 us max=5405.4 us missed=0
+irq_lat: PASS
+
+=== demo suite done ===
+~ # 

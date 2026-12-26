@@ -1,0 +1,205 @@
+
+[BOOT] RV32 wait for PS magic @0x81FFFF00 ...
+[BOOT] magic ok, jumping to 0x80000000
+
+OpenSBI v1.2
+   ____                    _____ ____ _____
+  / __ \                  / ____|  _ \_   _|
+ | |  | |_ __   ___ _ __ | (___ | |_) || |
+ | |  | | '_ \ / _ \ '_ \ \___ \|  _ < | |
+ | |__| | |_) |  __/ | | |____) | |_) || |_
+  \____/| .__/ \___|_| |_|_____/|____/_____|
+        | |
+        |_|
+
+Platform Name             : Self-developed RV32IMA Linux SoC
+Platform Features         : medeleg
+Platform HART Count       : 1
+Platform IPI Device       : aclint-mswi
+Platform Timer Device     : aclint-mtimer @ 33333333Hz
+Platform Console Device   : uart8250
+Platform HSM Device       : ---
+Platform PMU Device       : ---
+Platform Reboot Device    : sifive_test
+Platform Shutdown Device  : sifive_test
+Firmware Base             : 0x80000000
+Firmware Size             : 240 KB
+Runtime SBI Version       : 1.0
+
+Domain0 Name              : root
+Domain0 Boot HART         : 0
+Domain0 HARTs             : 0*
+Domain0 Region00          : 0x02000000-0x0200ffff (I)
+Domain0 Region01          : 0x80000000-0x8003ffff ()
+Domain0 Region02          : 0x00000000-0xffffffff (R,W,X)
+Domain0 Next Address      : 0x80400000
+Domain0 Next Arg1         : 0x81f00000
+Domain0 Next Mode         : S-mode
+Domain0 SysReset          : yes
+
+Boot HART ID              : 0
+Boot HART Domain          : root
+Boot HART Priv Version    : v1.11
+Boot HART Base ISA        : rv32ima
+Boot HART ISA Extensions  : time
+Boot HART PMP Count       : 8
+Boot HART PMP Granularity : 4
+Boot HART PMP Address Bits: 32
+Boot HART MHPM Count      : 0
+Boot HART MIDELEG         : 0x00000222
+Boot HART MEDELEG         : 0x0000b109
+Linux version 6.1.44 (builder@rv-build) (riscv32-buildroot-linux-musl-gcc.br_real (Buildroot 2024.02.9) 12.4.0, GNU ld (GNU Binutils) 2.40) #7 Thu Dec 24 23:41:09 CST 2026
+
+OF: fdt: Ignoring memory range 0x80000000 - 0x80400000
+
+Machine model: Self-developed RV32IMA Linux SoC
+
+earlycon: sbi0 at I/O port 0x0 (options '')
+
+printk: bootconsole [sbi0] enabled
+
+Zone ranges:
+
+  Normal   [mem 0x0000000080400000-0x0000000081ffffff]
+
+Movable zone start for each node
+
+Early memory node ranges
+
+  node   0: [mem 0x0000000080400000-0x0000000081ffffff]
+
+Initmem setup node 0 [mem 0x0000000080400000-0x0000000081ffffff]
+
+SBI specification v1.0 detected
+
+SBI implementation ID=0x1 Version=0x10002
+
+SBI TIME extension detected
+
+SBI IPI extension detected
+
+SBI RFENCE extension detected
+
+SBI SRST extension detected
+
+riscv: base ISA extensions aim
+
+riscv: ELF capabilities aim
+
+Built 1 zonelists, mobility grouping on.  Total pages: 7112
+
+Kernel command line: console=ttyS0 earlycon=sbi
+
+Dentry cache hash table entries: 4096 (order: 2, 16384 bytes, linear)
+
+Inode-cache hash table entries: 2048 (order: 1, 8192 bytes, linear)
+
+mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+
+Memory: 22332K/28672K available (3333K kernel code, 531K rwdata, 597K rodata, 174K init, 237K bss, 6340K reserved, 0K cma-reserved)
+
+SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+
+NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+
+riscv-intc: 32 local interrupts mapped
+
+plic: interrupt-controller@c000000: mapped 31 interrupts with 1 handlers for 2 contexts.
+
+riscv-timer: riscv_timer_init_dt: Registering clocksource cpuid [0] hartid [0]
+
+clocksource: riscv_clocksource: mask: 0xffffffffffffffff max_cycles: 0x7b00c4bad, max_idle_ns: 440795202744 ns
+
+sched_clock: 64 bits at 33MHz, resolution 30ns, wraps every 2199023255551ns
+
+Console: colour dummy device 80x25
+
+Calibrating delay loop (skipped), value calculated using timer frequency.. 66.66 BogoMIPS (lpj=133333)
+
+pid_max: default: 32768 minimum: 301
+
+LSM: Security Framework initializing
+
+Mount-cache hash table entries: 1024 (order: 0, 4096 bytes, linear)
+
+Mountpoint-cache hash table entries: 1024 (order: 0, 4096 bytes, linear)
+
+ASID allocator using 9 bits (512 entries)
+
+devtmpfs: initialized
+
+clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+
+futex hash table entries: 256 (order: -1, 3072 bytes, linear)
+
+pinctrl core: initialized pinctrl subsystem
+
+HugeTLB: registered 4.00 MiB page size, pre-allocated 0 pages
+
+HugeTLB: 0 KiB vmemmap can be freed for a 4.00 MiB page
+
+clocksource: Switched to clocksource riscv_clocksource
+
+Unpacking initramfs...
+
+workingset: timestamp_bits=30 max_order=13 bucket_order=0
+
+io scheduler mq-deadline registered
+
+io scheduler kyber registered
+
+Freeing initrd memory: 1160K
+
+Serial: 8250/16550 driver, 4 ports, IRQ sharing disabled
+
+printk: console [ttyS0] disabled
+
+10000000.serial: ttyS0 at MMIO 0x10000000 (irq = 1, base_baud = 115200) is a 16550
+
+printk: console [ttyS0] enabled
+printk: console [ttyS0] enabled
+
+printk: bootconsole [sbi0] disabled
+printk: bootconsole [sbi0] disabled
+
+device-mapper: ioctl: 4.47.0-ioctl (2022-07-28) initialised: dm-devel@redhat.com
+debug_vm_pgtable: [debug_vm_pgtable         ]: Validating architecture page table helpers
+Freeing unused kernel image (initmem) memory: 172K
+Kernel memory protection not selected by kernel config.
+Run /init as init process
+=== rv_soc Linux userspace ready ===
+Linux (none) 6.1.44 #7 Thu Dec 24 23:41:09 CST 2026 riscv32 GNU/Linux
+demos: demo  or  /demo/run_all.sh [--quick]  (rvbench, mmu_stress, irq_lat)
+/bin/sh: can't access tty; job control turned off
+~ # uname -a
+Linux (none) 6.1.44 #7 Thu Dec 24 23:41:09 CST 2026 riscv32 GNU/Linux
+~ # demo
+=== rv_soc demo suite ===
+
+--- rvbench ---
+rvbench: full mode
+  sieve(200000): primes=17984 sum=1709600813
+  matmul(64x64): checksum=fd612000
+  crc32(262144 B): crc=91fb30cb (repeat=91fb30cb OK)
+  divmod(80000): checksum=e0af32d7
+rvbench: sieve=0.399s matmul=0.183s crc=0.817s divmod=0.066s total=1.467s
+rvbench: approx 2.18 M simple-ops/s (workload-weighted)
+
+--- mmu_stress ---
+mmu_stress: full mode (4 MB = 1024 pages, 64 mprotect loops, 4 forks)
+  fault-in 1024 pages: 0.434s
+  mprotect x64: 0.946s
+  fork x4 COW: 4.288s
+mmu_stress: PASS (total 5.736s, errors=0)
+
+--- irq_lat ---
+irq_lat: full mode (500 samples, period 10 ms)
+irq_lat: min=1234.4 us avg=2004.8 us p50=1729.8 us p99=2490.7 us max=3243.6 us missed=0
+irq_lat: PASS
+
+--- divbench ---
+divbench: n=100000 (2 divides/iter) cycles=1763283 cycles_per_iter=17
+
+=== demo suite done ===
+~ # poweroff -f
+reboot: Power down

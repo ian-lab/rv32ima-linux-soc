@@ -1,0 +1,32 @@
+# Local machine-specific overrides (contains real host paths)
+scripts/rv_env.local.sh
+
+# Vivado generated project (184 MB, embeds absolute host paths)
+fpga/proj/
+
+# Verilator / simulator generated objects
+build/sim/
+build/conv_tb/
+build/zynq_sim/
+*.jou
+*.map
+*.dcp
+*.rpx
+
+# Generated binaries and images (rebuild from source)
+*.bit
+*.bin
+*.elf
+*.dtb
+*.cpio
+*.gz
+*.mem
+!rtl/soc/bootrom.mem
+images/*
+!images/rv_soc_linux.dts
+
+# Xilinx / editor / OS artifacts
+.Xil/
+.DS_Store
+*.swp
+*.tmp
