@@ -2,8 +2,11 @@
 
 > 以尽可能少的逻辑资源，从零实现一颗可运行完整 Linux 并进入交互式 shell 的自研 RISC-V 处理器与最小 SoC。
 
+> **署名声明：本项目全部由 AI 完成。** 处理器与 SoC RTL 设计、软件栈适配、FPGA 工程、构建与验证脚本、设计文档、调试分析与性能优化均由 AI（WorkBuddy AI）自主编写与完成；人类仅提供目标硬件平台、工具链环境与必要的操作授权。
+
 | 项目 | 内容 |
 |---|---|
+| 实现方式 | **全部由 AI 完成**（架构设计、RTL、软件栈、FPGA 工程、脚本、文档、调试与优化） |
 | 目标板 | MicroZus-20（XC7Z020-2CLG400I，Zynq-7000：PL 85K LC + PS 双核 Cortex-A9 + 1 GB DDR3） |
 | 当前工作点 | 38.095238 MHz｜RV32IMA + Sv32 + PMP｜32 KB D-cache｜Linux 6.1.44 + OpenSBI 1.2 + musl/busybox |
 | 时序 | WNS +0.151 ns、WHS +0.065 ns、0 failing（xc7z020-2，Vivado 2018.3） |
