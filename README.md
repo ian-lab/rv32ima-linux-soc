@@ -7,6 +7,7 @@
 | 项目 | 内容 |
 |---|---|
 | 实现方式 | **全部由 AI 完成**（架构设计、RTL、软件栈、FPGA 工程、脚本、文档、调试与优化） |
+| 许可证 | MIT（见 [LICENSE](LICENSE)） |
 | 目标板 | MicroZus-20（XC7Z020-2CLG400I，Zynq-7000：PL 85K LC + PS 双核 Cortex-A9 + 1 GB DDR3） |
 | 当前工作点 | 38.095238 MHz｜RV32IMA + Sv32 + PMP｜32 KB D-cache｜Linux 6.1.44 + OpenSBI 1.2 + musl/busybox |
 | 时序 | WNS +0.151 ns、WHS +0.065 ns、0 failing（xc7z020-2，Vivado 2018.3） |
@@ -121,5 +122,9 @@ CP2102 输出 `[FSBL]` / `[PS]` 加载日志，外接 CH340（COM4）输出 RISC
 - Cache miss 为阻塞式（无 MSHR/请求重放），D-cache 写直达、无写分配。
 - I/D TLB 各 8 项，PTW 走未缓存单拍 AXI，是内存压力测试的主要剩余开销。
 - 当前 WNS 仅 +0.151 ns，扩容核心逻辑前需先通过布局约束或降低目标频点腾出余量。
+
+## 许可证
+
+本项目采用 [MIT License](LICENSE)。由 Xilinx SDK 生成的 `sw/ps/ps7_init.c/.h/.tcl`、Xilinx IP 以及外部工具链/软件栈遵循各自上游许可，不在本 MIT 授权范围内。
 
 完整的架构说明、设计权衡、已放弃方案与板级问题根因归档见 **[docs/design.md](docs/design.md)**。
